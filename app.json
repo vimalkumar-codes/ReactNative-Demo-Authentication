@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Rncourse",
-    "slug": "Rncourse",
+    "name": "Demoauthentication",
+    "slug": "Demoauthentication",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
