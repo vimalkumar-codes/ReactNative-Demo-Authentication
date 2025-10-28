@@ -20,9 +20,8 @@ export function SignupScreen() {
         "Authentication failed",
         "Could not create user, pleae check your input and try again later."
       );
+      setIsAuthenticating(false);
     }
-
-    setIsAuthenticating(false);
   }
 
   if (isAuthenticating) {
