@@ -12,13 +12,15 @@ async function authenticte(mode, email, password) {
     returnSecureToken: true,
   });
 
-  console.log(response);
+  const token = response.data.idToken;
+
+  return token;
 }
 
-export async function createUser(email, password) {
-  await authenticte("signUp", email, password);
+export function createUser(email, password) {
+  return authenticte("signUp", email, password);
 }
 
-export async function logIn(email, password) {
-  await authenticte("signInWithPassword", email, password);
+export function logIn(email, password) {
+  return authenticte("signInWithPassword", email, password);
 }
