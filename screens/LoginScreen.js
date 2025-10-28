@@ -18,7 +18,6 @@ function LoginScreen() {
         "Could not log you in. Please check your credentials or try again later!"
       );
     }
-
     setIsAuthenticating(false);
   }
 
