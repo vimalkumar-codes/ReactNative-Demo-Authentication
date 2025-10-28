@@ -2,13 +2,23 @@ import { useState } from "react";
 import AuthContent from "../components/Auth/AuthContent";
 import { logIn } from "../utils/auth";
 import LoadingOverlay from "../components/ui/LoadingOverlay";
+import { Alert } from "react-native";
 
 function LoginScreen() {
   const [isAuthenticating, setIsAuthenticating] = useState(false);
 
   async function loginHandler({ email, password }) {
     setIsAuthenticating(true);
-    await logIn(email, password);
+
+    try {
+      await logIn(email, password);
+    } catch (error) {
+      Alert.alert(
+        "Authentication failed!",
+        "Could not log you in. Please check your credentials or try again later!"
+      );
+    }
+
     setIsAuthenticating(false);
   }
 

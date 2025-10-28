@@ -2,13 +2,23 @@ import { useState } from "react";
 import { createUser } from "../utils/auth";
 import AuthContent from "../components/Auth/AuthContent";
 import LoadingOverlay from "../components/ui/LoadingOverlay";
+import { Alert } from "react-native";
 
 export function SignupScreen() {
   const [isAuthenticating, setIsAuthenticating] = useState(false);
 
   async function signUpHandler({ email, password }) {
     setIsAuthenticating(true);
-    await createUser(email, password);
+
+    try {
+      await createUser(email, password);
+    } catch (error) {
+      Alert.alert(
+        "Authentication failed",
+        "Could not create user, pleae check your input and try again later."
+      );
+    }
+
     setIsAuthenticating(false);
   }
 
